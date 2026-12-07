@@ -69,6 +69,48 @@ public final class DataClient {
     }
 
     /**
+     * Gets a map tile in the requested image format.
+     *
+     * @param collectionId the collection identifier.
+     * @param itemId the item identifier.
+     * @param z the tile zoom level.
+     * @param x the tile column.
+     * @param y the tile row.
+     * @param format the image format, or {@code null} for the service default.
+     * @return the encoded tile.
+     */
+    @ServiceMethod(returns = ReturnType.SINGLE)
+    public BinaryData getTileNoTms(String collectionId, String itemId, double z, double x, double y,
+        TilerImageFormat format) {
+        RequestOptions requestOptions = new RequestOptions();
+        if (format != null) {
+            requestOptions.addQueryParam("format", format.toString(), false);
+        }
+        return getTileNoTmsWithResponse(collectionId, itemId, z, x, y, requestOptions).getValue();
+    }
+
+    /**
+     * Gets a map tile using the requested resampling method.
+     *
+     * @param collectionId the collection identifier.
+     * @param itemId the item identifier.
+     * @param z the tile zoom level.
+     * @param x the tile column.
+     * @param y the tile row.
+     * @param resampling the resampling method, or {@code null} for the service default.
+     * @return the encoded tile.
+     */
+    @ServiceMethod(returns = ReturnType.SINGLE)
+    public BinaryData getTileNoTmsWithResampling(String collectionId, String itemId, double z, double x, double y,
+        Resampling resampling) {
+        RequestOptions requestOptions = new RequestOptions();
+        if (resampling != null) {
+            requestOptions.addQueryParam("resampling", resampling.toString(), false);
+        }
+        return getTileNoTmsWithResponse(collectionId, itemId, z, x, y, requestOptions).getValue();
+    }
+
+    /**
      * Matrix Definition
      * 
      * Return Matrix Definition.
